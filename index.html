@@ -170,17 +170,17 @@ p.cuerpo{font-size:1.08rem;line-height:1.75;margin:0 auto;max-width:30rem;color:
 
 /* ---------- pase VIP ---------- */
 #pase{display:none}
-#pase.ver{display:block}
+#pase.ver{display:block;margin-bottom:1.4rem}
 .vip{position:relative;display:grid;grid-template-columns:1fr auto;text-align:left;border-radius:10px;overflow:hidden;
   background:linear-gradient(135deg,#a77a25,#f7e08a 30%,#d4af37 55%,#fff1b8 72%,#b88a2c);color:#2a0a05;
   box-shadow:0 18px 40px rgba(0,0,0,.6),0 0 30px rgba(245,214,120,.2)}
 .vip .izq{padding:1.3rem 1.1rem 1.2rem 1.3rem;border-right:2px dashed rgba(42,10,5,.45)}
 .vip .der{display:grid;place-content:center;text-align:center;padding:1rem 1.1rem;min-width:98px;background:rgba(92,11,16,.92);color:var(--oro2)}
-.vip .etq{font-family:"Cinzel",serif;font-size:.62rem;letter-spacing:.3em;font-weight:700}
-.vip .quien{font-family:"Great Vibes",cursive;font-size:2.3rem;line-height:1.05;margin:.3rem 0;color:#4a1206;word-break:break-word}
+.vip .etq{font-size:.85rem;font-weight:600}
+.vip .quien{font-size:1.45rem;font-weight:600;line-height:1.2;margin:.2rem 0;color:#4a1206;overflow-wrap:anywhere}
 .vip .txt{font-size:.92rem;font-style:italic}
 .vip .num{font-family:"Cinzel",serif;font-size:2.9rem;font-weight:800;line-height:1}
-.vip .lbl{font-family:"Cinzel",serif;font-size:.62rem;letter-spacing:.22em}
+.vip .lbl{font-size:.82rem}
 
 /* ---------- la función ---------- */
 .datos{display:grid;gap:1.4rem;margin-top:.4rem}
@@ -339,25 +339,6 @@ footer{text-align:center;padding:1rem 0 2.5rem;font-family:"Cinzel",serif;font-s
     </div>
   </section>
 
-  <!-- ============ PASE VIP (con ?n=Nombre&p=2) ============ -->
-  <section class="revela" id="pase">
-    <h2 class="titulo oro">TU PASE VIP</h2>
-    <svg class="deco"><use href="#deco"/></svg>
-    <img class="esq sd" src="img/boleto.webp" alt="" aria-hidden="true" loading="lazy" style="width:108px;top:-26px;right:-30px;rotate:22deg">
-    <div class="vip">
-      <div class="izq">
-        <div class="etq">★ INVITADO ESPECIAL ★</div>
-        <div class="quien" id="paseNombre"></div>
-        <div class="txt" id="paseTexto">Hemos reservado para ti</div>
-      </div>
-      <div class="der" id="paseDer">
-        <div class="lbl">ADMITE</div>
-        <div class="num" id="paseNum"></div>
-        <div class="lbl" id="paseLbl">PUESTOS</div>
-      </div>
-    </div>
-  </section>
-
   <!-- ============ LA FUNCIÓN ============ -->
   <section class="revela">
     <div class="tarjeta">
@@ -406,7 +387,7 @@ footer{text-align:center;padding:1rem 0 2.5rem;font-family:"Cinzel",serif;font-s
       <svg class="sobre-grande" viewBox="0 0 64 44"><use href="#sobre"/></svg>
       <h2 class="titulo oro">LLUVIA DE SOBRES</h2>
       <svg class="deco"><use href="#deco"/></svg>
-      <p class="cuerpo">Tu presencia es mi mejor regalo. Si deseas tener un detalle conmigo, sería <em>lluvia de sobres</em>.</p>
+      <p class="cuerpo">Tu presencia es mi mejor regalo. Si deseas tener un detalle conmigo, agradecería <em>lluvia de sobres</em>.</p>
     </div>
   </section>
 
@@ -426,6 +407,21 @@ footer{text-align:center;padding:1rem 0 2.5rem;font-family:"Cinzel",serif;font-s
 
   <!-- ============ RSVP ============ -->
   <section class="revela" id="confirmar">
+    <!-- pase personal (con ?n=Nombre&p=2) -->
+    <div id="pase">
+      <div class="vip">
+        <div class="izq">
+          <div class="etq">Invitado especial</div>
+          <div class="quien" id="paseNombre"></div>
+          <div class="txt" id="paseTexto">Hemos reservado para ti</div>
+        </div>
+        <div class="der" id="paseDer">
+          <div class="lbl">Admite</div>
+          <div class="num" id="paseNum"></div>
+          <div class="lbl" id="paseLbl">puestos</div>
+        </div>
+      </div>
+    </div>
     <div class="tarjeta">
       <h2 class="titulo oro">CONFIRMA TU ASISTENCIA</h2>
       <svg class="deco"><use href="#deco"/></svg>
@@ -487,7 +483,7 @@ footer{text-align:center;padding:1rem 0 2.5rem;font-family:"Cinzel",serif;font-s
   if(invitado || puestos){
     q("#pase").classList.add("ver");
     q("#paseNombre").textContent = invitado || "Nuestro invitado";
-    if(puestos){ q("#paseNum").textContent = puestos; q("#paseLbl").textContent = puestos===1?"PUESTO":"PUESTOS";
+    if(puestos){ q("#paseNum").textContent = puestos; q("#paseLbl").textContent = puestos===1?"puesto":"puestos";
       q("#paseTexto").textContent = puestos===1 ? "Hemos reservado un lugar para ti" : "Hemos reservado "+puestos+" lugares en tu honor"; }
     else { q("#paseDer").style.display="none"; q(".vip").style.gridTemplateColumns="1fr"; q(".vip .izq").style.borderRight="0"; }
     if(invitado){ q("#fNombre").value = invitado; q("#estelar").textContent = invitado; }
@@ -502,6 +498,7 @@ footer{text-align:center;padding:1rem 0 2.5rem;font-family:"Cinzel",serif;font-s
     q("#cuantosBox").classList.toggle("oculto", q("input[name=va]:checked").value==="no");
   }));
   const SCRIPT = String(C.scriptUrl||"").trim();
+  if(SCRIPT) q("#rsvp button[type=submit] svg").innerHTML='<path d="M9 16.2l-3.5-3.5L4 14.2 9 19.2 20 8.2l-1.5-1.4z"/>';
   async function enviar(datos){
     const r = await fetch(SCRIPT,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(datos)});
     const j = await r.json(); if(!j.ok) throw new Error(j.error||"error"); return j;

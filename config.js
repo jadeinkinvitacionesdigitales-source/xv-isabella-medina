@@ -22,7 +22,7 @@ window.INVITACION = {
   waze: "https://waze.com/ul?q=Hotel%20Sortis%20Panam%C3%A1&navigate=yes",
   // Carpeta de Google Drive para que los invitados suban sus fotos ("Cualquier persona con el enlace — Editor").
   // Vacío = el botón "SUBIR MIS FOTOS" queda oculto.
-  drive: "",
+  drive: "https://drive.google.com/drive/folders/1aPnbRosPhQi2KjCac38rWy8EuL_7on5f?usp=sharing",
   // Canción que suena desde que se toca el sello (deja "" para usar el sonido del video)
   musica: "audio/disney.mp3"
 };

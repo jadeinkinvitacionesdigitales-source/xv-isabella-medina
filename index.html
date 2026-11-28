@@ -168,19 +168,13 @@ p.cuerpo{font-size:1.08rem;line-height:1.75;margin:0 auto;max-width:30rem;color:
 .cuenta b{font-family:"Cinzel",serif;font-size:clamp(1.5rem,7vw,2.1rem);font-weight:700;color:var(--oro2);line-height:1}
 .cuenta small{font-family:"Cinzel",serif;font-size:.55rem;letter-spacing:.2em;color:var(--crema);margin-top:.25rem}
 
-/* ---------- pase VIP ---------- */
+/* ---------- pase pequeño ---------- */
 #pase{display:none}
-#pase.ver{display:block;margin-bottom:1.4rem}
-.vip{position:relative;display:grid;grid-template-columns:1fr auto;text-align:left;border-radius:10px;overflow:hidden;
-  background:linear-gradient(135deg,#a77a25,#f7e08a 30%,#d4af37 55%,#fff1b8 72%,#b88a2c);color:#2a0a05;
-  box-shadow:0 18px 40px rgba(0,0,0,.6),0 0 30px rgba(245,214,120,.2)}
-.vip .izq{padding:1.3rem 1.1rem 1.2rem 1.3rem;border-right:2px dashed rgba(42,10,5,.45)}
-.vip .der{display:grid;place-content:center;text-align:center;padding:1rem 1.1rem;min-width:98px;background:rgba(92,11,16,.92);color:var(--oro2)}
-.vip .etq{font-size:.85rem;font-weight:600}
-.vip .quien{font-size:1.45rem;font-weight:600;line-height:1.2;margin:.2rem 0;color:#4a1206;overflow-wrap:anywhere}
-.vip .txt{font-size:.92rem;font-style:italic}
-.vip .num{font-family:"Cinzel",serif;font-size:2.9rem;font-weight:800;line-height:1}
-.vip .lbl{font-size:.82rem}
+#pase.ver{display:block;width:fit-content;max-width:100%;margin:0 auto 1.2rem;padding:.7rem 1.2rem;border-radius:12px;
+  border:1px solid rgba(212,175,55,.6);background:rgba(12,6,6,.82);box-shadow:0 8px 20px rgba(0,0,0,.45)}
+#pase .quien{font-size:1rem;font-weight:600;color:var(--oro2);overflow-wrap:anywhere}
+#pase .quien:empty{display:none}
+#pase .txt{font-size:.95rem;color:#fbeecb;line-height:1.5}
 
 /* ---------- la función ---------- */
 .datos{display:grid;gap:1.4rem;margin-top:.4rem}
@@ -409,18 +403,8 @@ footer{text-align:center;padding:1rem 0 2.5rem;font-family:"Cinzel",serif;font-s
   <section class="revela" id="confirmar">
     <!-- pase personal (con ?n=Nombre&p=2) -->
     <div id="pase">
-      <div class="vip">
-        <div class="izq">
-          <div class="etq">Invitado especial</div>
-          <div class="quien" id="paseNombre"></div>
-          <div class="txt" id="paseTexto">Hemos reservado para ti</div>
-        </div>
-        <div class="der" id="paseDer">
-          <div class="lbl">Admite</div>
-          <div class="num" id="paseNum"></div>
-          <div class="lbl" id="paseLbl">puestos</div>
-        </div>
-      </div>
+      <div class="quien" id="paseNombre"></div>
+      <div class="txt" id="paseTexto"></div>
     </div>
     <div class="tarjeta">
       <h2 class="titulo oro">CONFIRMA TU ASISTENCIA</h2>
@@ -481,11 +465,11 @@ footer{text-align:center;padding:1rem 0 2.5rem;font-family:"Cinzel",serif;font-s
   const invitado = (ps.get("n")||"").trim();
   const puestos = parseInt(ps.get("p"),10) > 0 ? parseInt(ps.get("p"),10) : 0;
   if(invitado || puestos){
-    q("#pase").classList.add("ver");
-    q("#paseNombre").textContent = invitado || "Nuestro invitado";
-    if(puestos){ q("#paseNum").textContent = puestos; q("#paseLbl").textContent = puestos===1?"puesto":"puestos";
-      q("#paseTexto").textContent = puestos===1 ? "Hemos reservado un lugar para ti" : "Hemos reservado "+puestos+" lugares en tu honor"; }
-    else { q("#paseDer").style.display="none"; q(".vip").style.gridTemplateColumns="1fr"; q(".vip .izq").style.borderRight="0"; }
+    if(puestos){
+      q("#pase").classList.add("ver");
+      q("#paseNombre").textContent = invitado;
+      q("#paseTexto").textContent = "Hemos reservado para ti "+puestos+(puestos===1?" puesto":" puestos");
+    }
     if(invitado){ q("#fNombre").value = invitado; q("#estelar").textContent = invitado; }
   }
   const max = puestos || 6, sel = q("#fCuantos");

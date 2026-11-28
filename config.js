@@ -23,6 +23,8 @@ window.INVITACION = {
   // Carpeta de Google Drive para que los invitados suban sus fotos ("Cualquier persona con el enlace — Editor").
   // Vacío = el botón "SUBIR MIS FOTOS" queda oculto.
   drive: "https://drive.google.com/drive/folders/1aPnbRosPhQi2KjCac38rWy8EuL_7on5f?usp=sharing",
+  // URL /exec del Apps Script (confirmaciones a la hoja de Google). Vacío = confirman por WhatsApp.
+  scriptUrl: "",
   // Canción que suena desde que se toca el sello (deja "" para usar el sonido del video)
   musica: "audio/disney.mp3"
 };
